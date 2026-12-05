@@ -88,60 +88,53 @@
           spawn-sh = [ "serpantinum lock" ];
         };
 
-        # Volume keys (work when the screen is locked).
+        # Volume and mute on the keyboard's XF86 keys (work when locked).
         "XF86AudioRaiseVolume" = {
           _props.allow-when-locked = true;
-          spawn-sh = [ "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0" ];
+          spawn-sh = [ "serpantinum volume raise" ];
         };
         "XF86AudioLowerVolume" = {
           _props.allow-when-locked = true;
-          spawn-sh = [ "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-" ];
+          spawn-sh = [ "serpantinum volume lower" ];
         };
         "XF86AudioMute" = {
           _props.allow-when-locked = true;
-          spawn-sh = [ "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" ];
-        };
-        "XF86AudioMicMute" = {
-          _props.allow-when-locked = true;
-          spawn-sh = [ "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle" ];
+          spawn-sh = [ "serpantinum volume mute-toggle" ];
         };
 
-        # Media keys via playerctl (MPRIS).
-        "XF86AudioPlay" = {
+        # Brightness on Mod+F1/F2 (work when the screen is locked).
+        "Mod+F1" = {
           _props.allow-when-locked = true;
-          spawn-sh = [ "playerctl play-pause" ];
+          spawn-sh = [ "serpantinum brightness lower" ];
         };
-        "XF86AudioStop" = {
+        "Mod+F2" = {
           _props.allow-when-locked = true;
-          spawn-sh = [ "playerctl stop" ];
+          spawn-sh = [ "serpantinum brightness raise" ];
         };
-        "XF86AudioPrev" = {
+
+        # Media transport via playerctl: Serpantinum has no media command.
+        "Mod+F7" = {
           _props.allow-when-locked = true;
           spawn-sh = [ "playerctl previous" ];
         };
-        "XF86AudioNext" = {
+        "Mod+F8" = {
+          _props.allow-when-locked = true;
+          spawn-sh = [ "playerctl play-pause" ];
+        };
+        "Mod+F9" = {
           _props.allow-when-locked = true;
           spawn-sh = [ "playerctl next" ];
         };
-
-        # Brightness keys.
-        "XF86MonBrightnessUp" = {
+        "Mod+F10" = {
           _props.allow-when-locked = true;
-          spawn = [
-            "brightnessctl"
-            "--class=backlight"
-            "set"
-            "+5%"
-          ];
+          spawn-sh = [ "playerctl stop" ];
         };
-        "XF86MonBrightnessDown" = {
+
+        # Toggle the default microphone; Serpantinum shows its mic OSD.
+        "Ctrl+Shift+M" = {
           _props.allow-when-locked = true;
-          spawn = [
-            "brightnessctl"
-            "--class=backlight"
-            "set"
-            "5%-"
-          ];
+          _props.hotkey-overlay-title = "Toggle Microphone";
+          spawn-sh = [ "serpantinum volume mic-toggle" ];
         };
 
         # Overview and closing the focused window.
@@ -313,10 +306,8 @@
 
         # Quit niri (with confirmation) and poweroff.
         "Mod+Shift+Delete".quit = { };
-        "Mod+Alt+Delete".spawn-sh = [ "poweroff" ];
+        "Mod+Delete".spawn-sh = [ "poweroff" ];
 
-        # Power off the monitors; any input turns them back on.
-        "Mod+Shift+O".power-off-monitors = { };
       };
 
       _children = [

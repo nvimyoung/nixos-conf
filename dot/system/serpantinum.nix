@@ -1,4 +1,22 @@
-{ config, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  serpantinum,
+  ...
+}:
+let
+  # Recreate the module's merged settings so they can be re-installed on every
+  # activation. Upstream only writes settings.json when it does not exist, so
+  # Nix changes never reach an existing installation.
+  templateSettings = builtins.fromJSON (
+    builtins.readFile "${serpantinum}/config/serpantinum/settings.json"
+  );
+  userSettings = lib.filterAttrsRecursive (_: v: v != null) config.programs.serpantinum.settings;
+  mergedSettings = lib.recursiveUpdate templateSettings userSettings;
+  settingsFile = (pkgs.formats.json { }).generate "serpantinum-settings.json" mergedSettings;
+  settingsTarget = "${config.xdg.configHome}/serpantinum/settings.json";
+in
 {
   # Desktop shell: wallpaper, bar, launcher, notifications and theming.
   programs.serpantinum = {
@@ -14,6 +32,7 @@
         language = "ru";
         weatherUnit = "metric";
         weatherInterval = 30;
+        quickactions = false;
       };
 
       # Must match output "eDP-1" { scale ... } in dot/niri.nix.
@@ -28,8 +47,8 @@
         opacity = 100;
         autohide = false;
         autohideTimeout = 1000;
-        # Matches Mod+1..Mod+9 in dot/niri.nix.
-        workspaceCount = 9;
+        # Five workspace indicators; niri still has Mod+1..Mod+9 binds.
+        workspaceCount = 5;
         distinctPills = false;
         centerByEdges = true;
         mediaInfoMode = "duration";
@@ -61,11 +80,15 @@
       # Application launcher at the bottom of the screen.
       launcher.position = "bottom";
 
+      # No floating dock; the top bar is enough.
+      dock.enabled = false;
+
       # Font, corner radius and matugen color generation.
       theme = {
         fontFamily = "Adwaita Mono";
         borderRadius = 12;
         matugen = true;
+        schemeType = "scheme-smart";
       };
 
       # Notifications in the top-right corner with sound.
@@ -76,4 +99,11 @@
       };
     };
   };
+
+  # Overwrite the live settings on every rebuild so the Nix configuration is
+  # the source of truth. The file stays a regular file, so the UI can still
+  # write to it between rebuilds; those edits are intentionally discarded.
+  home.activation.serpantinumSettingsForce = lib.hm.dag.entryAfter [ "serpantinumSettings" ] ''
+    run install -m 0644 ${settingsFile} ${lib.escapeShellArg settingsTarget}
+  '';
 }

@@ -6,20 +6,28 @@
   ...
 }:
 {
-  # One module per application or topic.
+  # Desktop environment: the session is unusable without these.
   imports = [
     serpantinum.homeManagerModules.default
-    ./dot/packages.nix
-    ./dot/bash.nix
-    ./dot/kitty.nix
-    ./dot/serpantinum.nix
-    ./dot/niri.nix
-    ./dot/neovim.nix
-    ./dot/firefox.nix
-    ./dot/git.nix
-    ./dot/fastfetch.nix
-    ./dot/btop.nix
-    ./dot/opencode.nix
+
+    ./dot/system/kitty.nix
+    ./dot/system/niri.nix
+    ./dot/system/serpantinum.nix
+
+    # User applications, tools and shell configuration.
+    ./dot/user/bash.nix
+    ./dot/user/btop.nix
+    ./dot/user/cliphist.nix
+    ./dot/user/direnv.nix
+    ./dot/user/firefox.nix
+    ./dot/user/git.nix
+    ./dot/user/mime.nix
+    ./dot/user/neovim.nix
+    ./dot/user/opencode.nix
+    ./dot/user/packages.nix
+    ./dot/user/spotdl.nix
+    ./dot/user/udiskie.nix
+    ./dot/user/yazi.nix
   ];
 
   # Basic account settings; never change stateVersion after the first install.

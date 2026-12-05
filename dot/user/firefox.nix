@@ -79,8 +79,8 @@ in
         "extensions.autoDisableScopes" = 0;
         "extensions.enabledScopes" = 15;
 
-        # Dark theme by default.
-        "extensions.activeThemeID" = "firefox-compact-dark@mozilla.org";
+        # Pure-black OLED theme by default.
+        "extensions.activeThemeID" = "firefox-oled@oled.firefox";
         "browser.theme.toolbar-theme" = 0;
         "browser.theme.content-theme" = 0;
         "layout.css.prefers-color-scheme.content-override" = 0;
@@ -108,6 +108,10 @@ in
         (addon "privacy-badger" "jid1-MnnxcxisBPnSXQ@jetpack"
           "https://addons.mozilla.org/firefox/downloads/file/5032646/privacy_badger17-2026.9.15.xpi"
           "sha256-l82JEeNIbaNKUyp8fygGzW0M+hF6H75eh0cEKpRELWI="
+        )
+        (addon "firefox-oled" "firefox-oled@oled.firefox"
+          "https://addons.mozilla.org/firefox/downloads/file/5178437/firefox_oled-3.0.xpi"
+          "sha256-oILrSC+HCHVk7lbYzW+lIOV98JtAnbwLZZZzlrr4VR8="
         )
       ];
     };
