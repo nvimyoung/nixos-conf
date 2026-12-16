@@ -49,7 +49,7 @@
 
   # Wayland session: niri compositor with the GDM login screen.
   programs.niri.enable = true;
-  services.displayManager.gdm.enable = true;
+  services.displayManager.sddm.enable = true;
 
   # X11 is not used; xwayland-satellite covers legacy X applications.
   # services.xserver.enable = true;

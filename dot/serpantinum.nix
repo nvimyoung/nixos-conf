@@ -38,6 +38,18 @@ in
       # Must match output "eDP-1" { scale ... } in dot/niri.nix.
       display.monitors."eDP-1".scale = 1.2;
 
+      # Idle timers in seconds: dim at 10 min, lock at 15 min, display off at
+      # 20 min, suspend at 30 min.
+      idle = {
+        enabled = true;
+        actions = {
+          dim.timeout = 600;
+          lock.timeout = 900;
+          dpms.timeout = 1200;
+          suspend.timeout = 1800;
+        };
+      };
+
       # Top bar layout.
       bar = {
         position = "top";

@@ -6,6 +6,10 @@
     brightnessctl
     pavucontrol
     playerctl
+    # pactl is required by `serpantinum screenshot` (Mod+P) for its
+    # dependency check and for recording audio; PipeWire provides the
+    # actual sound server.
+    pulseaudio
 
     # Files, disks and archives.
     _7zz # 7-Zip (7z/7zz), not the old p7zip
